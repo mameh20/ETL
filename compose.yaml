@@ -1,0 +1,48 @@
+name: lab-etl
+
+services:
+  airflow:
+    image: apache/airflow:3.4.1
+    volumes:
+      - ./dagetl.py:/opt/airflow/dags/dagetl.py
+      - ./connections.json:/opt/airflow/connections.json
+    ports:
+      - "8080:8080"
+    command:
+      - bash
+      - -c
+      - airflow db migrate && airflow connections import /opt/airflow/connections.json --overwrite && exec airflow standalone
+
+  dbdwh:
+    image: postgres:latest
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=dbdwh
+
+  dbmanagement:
+    image: adminer:latest
+    ports:
+      - "9090:8080"
+    depends_on:
+      - dbdwh
+
+  http:
+    image: nginx:1.30-alpine
+    configs:
+      - source: trafic_csv
+        target: /usr/share/nginx/html/trafic.csv
+
+configs:
+  trafic_csv:
+    content: |
+      id,country,request,packet_size
+      1,FR,http://duckduck.fr/1,13
+      2,ES,http://duckduck.es/2,4878
+      3,FR,http://duckduck.fr/3,23
+      4,DE,http://duckduck.de/4,457
+      5,FR,http://duckduck.fr/5,43
+      6,DE,http://duckduck.de/6,857
+      7,FR,http://duckduck.fr/7,13
+      8,GB,http://duckduck.gb/8,457
+      9,GB,http://duckduck.go/9,5157
+      10,US,http://duckduck.us/10,87

@@ -1,0 +1,22 @@
+{
+  "dbdwh": {
+    "conn_type": "postgres",
+    "description": null,
+    "login": "postgres",
+    "password": "password",
+    "host": "dbdwh",
+    "port": 5432,
+    "schema": "dbdwh",
+    "extra": null
+  },
+  "httpcsv": {
+    "conn_type": "http",
+    "description": null,
+    "login": null,
+    "password": null,
+    "host": "http",
+    "port": 80,
+    "schema": "http",
+    "extra": null
+  }
+}
