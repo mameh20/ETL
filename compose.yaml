@@ -2,7 +2,7 @@ name: lab-etl
 
 services:
   airflow:
-    image: apache/airflow:3.4.1
+    image: apache/airflow:3.4.1 #je ne peux pas mettre à jour la version
     volumes:
       - ./dagetl.py:/opt/airflow/dags/dagetl.py
       - ./connections.json:/opt/airflow/connections.json
@@ -26,11 +26,12 @@ services:
     depends_on:
       - dbdwh
 
-  http:
-    image: nginx:1.30-alpine
-    configs:
+    http:
+     image: python:3.13-alpine
+     command: ["python", "-m", "http.server", "80", "--directory", "/data"]
+     configs:
       - source: trafic_csv
-        target: /usr/share/nginx/html/trafic.csv
+        target: /data/trafic.csv
 
 configs:
   trafic_csv:
