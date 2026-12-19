@@ -2,7 +2,7 @@ name: lab-etl
 
 services:
   airflow:
-    image: apache/airflow:3.4.1 #je ne peux pas mettre à jour la version
+    image: apache/airflow:latest #je ne peux pas mettre à jour la version
     volumes:
       - ./dagetl.py:/opt/airflow/dags/dagetl.py
       - ./connections.json:/opt/airflow/connections.json
@@ -26,8 +26,8 @@ services:
     depends_on:
       - dbdwh
 
-    http:
-     image: python:3.13-alpine
+  http:
+     image: python:latest
      command: ["python", "-m", "http.server", "80", "--directory", "/data"]
      configs:
       - source: trafic_csv
@@ -47,3 +47,4 @@ configs:
       8,GB,http://duckduck.gb/8,457
       9,GB,http://duckduck.go/9,5157
       10,US,http://duckduck.us/10,87
+
