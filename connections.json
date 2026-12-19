@@ -2,7 +2,7 @@
   "dbdwh": {
     "conn_type": "postgres",
     "description": null,
-    "login": "postgres",
+    "login": "admin",
     "password": "password",
     "host": "dbdwh",
     "port": 5432,
