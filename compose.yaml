@@ -2,7 +2,7 @@ name: lab-etl
 
 services:
   airflow:
-    image: apache/airflow:latest #je ne peux pas mettre à jour la version
+    image: apache/airflow:latest # je pouvais pa smettre latest avant pcq je crois javais pas en mm temps la bonne version de sql et python e du coup vscode me donnait directement python 3. quelque chose maais maintenant je peux
     volumes:
       - ./dagetl.py:/opt/airflow/dags/dagetl.py
       - ./connections.json:/opt/airflow/connections.json
